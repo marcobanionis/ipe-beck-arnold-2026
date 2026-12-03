@@ -1,0 +1,185 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\title[Ruído Experimental em PIV]{Caracterização Estatística do Ruído Experimental em Escoamento Turbulento (PIV)}
+\subtitle{Identificação de Parâmetros em Engenharia — Trabalho Final}
+\author[Marco Aurélio Banionis]{Marco Aurélio Banionis \\ \small Prof. Dr. Luís Mauro Moura}
+\institute[PUCPR]{Pontifícia Universidade Católica do Paraná \\ Programa de Pós-Graduação em Engenharia Mecânica (Mestrado)}
+\date{Curitiba -- PR, 2026}
+
+\begin{document}
+
+% --- SLIDE 1: CAPA ---
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% --- SLIDE 2: INTRODUCAO ---
+\begin{frame}{Introdução: Sensores e Identificação de Parâmetros}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Avanço da Instrumentação}
+                \begin{itemize}
+                    \item Sensores fundamentais na pesquisa e na indústria: \textbf{pressão, temperatura e vazão}.
+                    \item Fabricantes oferecem elevada exatidão e especificações nominais de ruído.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Por que identificar parâmetros?}
+                \begin{itemize}
+                    \item Interferências na montagem da bancada real.
+                    \item Eventuais defeitos na unidade adquirida.
+                    \item Vibrações mecânicas ou perturbações ópticas inesperadas.
+                \end{itemize}
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- SLIDE 3: JUSTIFICATIVA E PREMISSAS ---
+\begin{frame}{Justificativa e Premissas da Investigação}
+    \begin{block}{Motivação: Estaca Zero Experimental}
+        Dados reais de bancada carregam incertezas não modeladas que exigem exploração estatística passo a passo.
+    \end{block}
+    \vspace{0.3cm}
+    \textbf{Premissas Adotadas:}
+    \begin{enumerate}
+        \item \textbf{Conjunto de dados bruto:} sem filtragem prévia artificial.
+        \item \textbf{Origem experimental real:} extraído de bancada física instrumentada.
+        \item \textbf{Sem ruído simulado:} evitar erros sintéticos ou previamente conhecidos.
+    \end{enumerate}
+\end{frame}
+
+% --- SLIDE 4: METODOLOGIA E BASE DE DADOS ---
+\begin{frame}{Metodologia e Objeto de Estudo (PIV)}
+    \begin{itemize}
+        \item \textbf{Curadoria (Consensus):} Artigo de \textit{Rodríguez-Asensio et al.} (2026), \textit{Experimental Thermal and Fluid Science} (dados abertos via Zenodo).
+        \item \textbf{Fenômeno Físico:} Esteira turbulenta de um \textit{fluidic pinball} em água a $Re = 9100$ ($U_\infty \approx 31\text{ cm/s}$).
+        \item \textbf{Instrumentação:} Sensores de força e sistema óptico \textbf{PIV} (folha de laser, partículas traçadoras e câmera).
+        \item \textbf{Série Analisada:} Componente transversal $V(t)$ em ponto periférico pouco turbulento $(L=0, C=0)$:
+        \[
+        f_s = 120\text{ Hz}, \qquad T_{\text{total}} = 14{,}94\text{ s}, \qquad N = 1794\text{ quadros}
+        \]
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 5: FERRAMENTAS DE BECK & ARNOLD ---
+\begin{frame}{Formulação Estatística (Beck \& Arnold, 1977)}
+    \textbf{Modelo Estacionário Global:} $Y_i = \beta_1 + \varepsilon_i, \quad i = 1, \dots, 1794$
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Estimação de Parâmetros}
+                \begin{itemize}
+                    \item \textbf{Matriz de Sensibilidade:} $\mathbf{X} = \mathbf{1}_{N\times 1} \Rightarrow \mathbf{X}^T\mathbf{X} = N$.
+                    \item \textbf{OLS:} $\hat{\beta}_{1,\text{OLS}} = \bar{Y} = 0{,}3885\text{ px/frame}$.
+                    \item \textbf{WLS (Gauss-Markov):} pesos locais (30 quadros / $0{,}25\text{ s}$) $\Rightarrow \hat{\beta}_{1,\text{WLS}} = 0{,}3952\text{ px/frame}$.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Testes de Diagnóstico}
+                \begin{itemize}
+                    \item \textbf{Variância Residual:} $s^2 = \frac{S_{\text{OLS}}}{N-1} = 0{,}1094$.
+                    \item \textbf{Magnitude do Ruído:} $\hat{\sigma}_\varepsilon = 0{,}3307\text{ px/frame}$.
+                    \item \textbf{Histograma:} simetria e detecção de \textit{outliers}.
+                    \item \textbf{Autocorrelação ($r_k$):} teste de ruído branco ($\pm 1{,}96/\sqrt{N}$).
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- SLIDE 6: RESULTADO GLOBAL E DIAGNOSTICO ---
+\begin{frame}{Resultados Globais (15 s) e Hipótese Física}
+    \begin{columns}[c]
+        \begin{column}{0.52\textwidth}
+            \begin{itemize}
+                \item O estimador \textbf{WLS} reduziu $V(\hat{\beta}_1)$ em \textbf{29,6\%} frente ao OLS ($4{,}30\times 10^{-5}$ vs. $6{,}10\times 10^{-5}$).
+                \item \textbf{Achado Crítico:} Autocorrelação persistente até o atraso $k \approx 14$ ($r_1 = 0{,}2954 > 0{,}046$).
+                \item \textbf{Diagnóstico:} O modelo global confunde \textbf{deriva física lenta do escoamento} com ruído instrumental.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            \begin{tikzpicture}
+            \begin{axis}[
+                width=6.2cm, height=4.5cm,
+                xlabel={Lag $k$ [quadros]}, ylabel={$r_k$},
+                title={Autocorrelação Global (15 s)},
+                grid=major, xmin=1, xmax=30, ymin=-0.1, ymax=0.4,
+                tick label style={font=\tiny}, label style={font=\scriptsize}, title style={font=\scriptsize}
+            ]
+            \addplot[thick, blue, mark=*, mark size=1pt] coordinates {
+                (1,0.2954) (2,0.1325) (3,0.1180) (4,0.1152) (5,0.1098) (6,0.1051)
+                (7,0.1012) (8,0.0954) (9,0.0881) (10,0.0812) (11,0.0725) (12,0.0640)
+                (13,0.0551) (14,0.0480) (15,0.0310) (16,0.0150) (18,-0.005) (20,0.012)
+                (25,-0.025) (30,0.018)
+            };
+            \addplot[red, dashed, domain=1:30] {0.0463};
+            \end{axis}
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- SLIDE 7: ESTRATIFICACAO DE 12 QUADROS ---
+\begin{frame}{Estratificação Temporal Fixa (12 Quadros / 0,10 s)}
+    \begin{block}{Critério Físico de Estacionariedade Local}
+        A $120\text{ Hz}$ e $U_\infty \approx 31\text{ cm/s}$, uma janela de \textbf{12 quadros ($0{,}10\text{ s}$)} representa um regime localmente quase estático ($Y_{k,j} = \mu_k + \varepsilon_{k,j}$), particionando a série em $K = 149$ estratos consecutivos.
+    \end{block}
+    \vspace{0.3cm}
+    \textbf{Variância Agrupada (\textit{Pooled Variance} — Beck \& Arnold, Cap. 6):}
+    \[
+    s_{\text{pooled}}^2 = \frac{\sum_{k=1}^{K} \sum_{j=1}^{12} (Y_{k,j} - \bar{Y}_k)^2}{N_{\text{est}} - K}, \qquad \hat{\sigma}_{\text{estrato}} = \sqrt{s_{\text{pooled}}^2}
+    \]
+    \begin{itemize}
+        \item Isola a flutuação instrumental de alta frequência sem viés de seleção.
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 8: COMPARACAO GLOBAL VS ESTRATIFICADO ---
+\begin{frame}{Resultados Comparativos: Global vs. Estratificado}
+    \begin{table}
+        \centering
+        \small
+        \begin{tabular}{lcc}
+            \toprule
+            \textbf{Indicador Estatístico} & \textbf{Modelo Global (15 s)} & \textbf{Estratificado (12 quadros)} \\
+            \midrule
+            Amostras / Graus de Liberdade & $1794$ / $1793$ & $1788$ / $1639$ \\
+            Soma dos Quadrados ($S$) & $196{,}1395$ & $\mathbf{154{,}3080}$ \\
+            Variância do Ruído ($s^2$ vs. $s_{\text{pooled}}^2$) & $0{,}1094$ & $\mathbf{0{,}0941}$ \\
+            Magnitude do Ruído ($\hat{\sigma}_\varepsilon$) [px/frame] & $0{,}3307$ & $\mathbf{0{,}3068}$ \\
+            Autocorrelação de 1ª Ordem ($r_1$) & $0{,}2954$ & $\mathbf{0{,}1071}$ \\
+            \midrule
+            \textbf{Variância atribuída à deriva lenta} & --- & $\mathbf{13{,}9\%}$ \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    \begin{itemize}
+        \item Redução de \textbf{63,7\%} na autocorrelação de 1ª ordem ($r_1$: $0{,}2954 \rightarrow 0{,}1071$).
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 9: CONCLUSOES ---
+\begin{frame}{Conclusões}
+    \begin{itemize}
+        \item \textbf{Sinergia Física + Estatística:} A análise experimental exige tanto domínio das ferramentas de estimação quanto visão crítica sobre o fenômeno observado.
+        \item \textbf{Diagnóstico de Inadequação:} O modelo global superestimou o ruído instrumental em $13{,}9\%$ por absorver a dinâmica lenta da esteira turbulenta.
+        \item \textbf{Rigor em Bancadas Modernas:} Mesmo com técnicas ópticas não intrusivas avançadas (PIV), imperfeições do meio (partículas, riscos no vidro) e a física do escoamento demandam identificação de parâmetros criteriosa.
+    \end{itemize}
+\end{frame}
+
+\end{document}
